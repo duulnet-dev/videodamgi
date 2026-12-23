@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>영상담기</title>
+<meta name="description" content="유튜브와 핀터레스트 영상을 내 PC에 담는 앱">
+<meta name="theme-color" content="#ff5a4e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="logo"><img src="icons/icon.svg" alt=""><b>영상담기</b></div>
+  <button id="sync" class="chip"></button>
+  <button id="gear" class="round" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+</header>
+<main>
+  <section class="hero">
+    <h1>영상 주소를 붙여넣으세요</h1>
+    <form id="form">
+      <div class="field">
+        <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="유튜브 또는 핀터레스트 주소" aria-label="영상 주소">
+        <button type="button" id="paste">붙여넣기</button>
+      </div>
+      <div class="row">
+        <div class="seg" id="quality" role="radiogroup" aria-label="화질">
+          <label><input type="radio" name="q" value="best"><span>최고 화질</span></label>
+          <label><input type="radio" name="q" value="1080"><span>1080p</span></label>
+          <label><input type="radio" name="q" value="720"><span>720p</span></label>
+          <label><input type="radio" name="q" value="audio"><span>소리만</span></label>
+        </div>
+        <button class="go" id="go">받기</button>
+      </div>
+    </form>
+    <p id="hint" role="status"></p>
+  </section>
+  <section id="banner" hidden></section>
+  <section>
+    <div class="listhead"><h2>담은 영상</h2><div class="tabs" id="tabs"></div></div>
+    <div id="list"></div>
+  </section>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
